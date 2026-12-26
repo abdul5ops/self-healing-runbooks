@@ -1,5 +1,6 @@
 import json
 import boto3
+from notify import send_alert
 
 RISKY_PORTS = (22, 3389)  # remote login ports
 
@@ -32,5 +33,7 @@ def handler(event, context=None):
             removed.append({**ports, **public})
     report = {"group": group_id, "removed": removed}
     print(json.dumps(report))
+    if removed:
+        send_alert(report)
     return report
     
