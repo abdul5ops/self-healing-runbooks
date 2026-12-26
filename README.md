@@ -13,3 +13,6 @@ A Python Lambda-style function that removes public SSH/RDP access from AWS secur
 
 ## Status
 Tested with a mocked AWS (moto). Not yet deployed to AWS.
+
+## Tests passing in GitHub Actions
+![Tests](screenshots/tests.png)
